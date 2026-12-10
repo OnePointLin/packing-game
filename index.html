@@ -145,7 +145,7 @@
     <div id="title"><h1>玫瑰金網路商城</h1></div>
     <button class="sndBtn" id="musicBtn" aria-label="背景音樂"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M8 16 V5 L18 3 V14" fill="none" stroke="#c9603f" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="5.5" cy="16.5" rx="3.2" ry="2.6" fill="#c9603f"/><ellipse cx="15.5" cy="14.5" rx="3.2" ry="2.6" fill="#c9603f"/><path class="slash" d="M3 3 L19 19" stroke="#6b4a3a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button class="sndBtn" id="sfxBtn" aria-label="音效"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 8 H7 L12 4 V18 L7 14 H3Z" fill="#c9603f"/><path d="M15 8 Q17 11 15 14 M17.5 5.5 Q21 11 17.5 16.5" fill="none" stroke="#c9603f" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M3 3 L19 19" stroke="#6b4a3a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-    <div id="ver">v2026.12.09 00:21</div>
+    <div id="ver">v2026.12.10 08:24</div>
 
     <div id="clip">
       <svg class="board" width="244" height="396" viewBox="0 0 244 396">
@@ -308,6 +308,7 @@ const rot=c=>{const mh=Math.max(...c.map(p=>p[1]));return norm(c.map(([x,y])=>[m
 let SND={music:true,sfx:true};
 try{const s=JSON.parse(localStorage.getItem('packGame_audio'));if(s&&typeof s==='object'){SND.music=s.music!==false;SND.sfx=s.sfx!==false;}}catch(e){}
 function saveSnd(){try{localStorage.setItem('packGame_audio',JSON.stringify(SND));}catch(e){}}
+try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
 let AC=null, MASTER=null, MG=null, SG=null, NOISE=null;
 function ac(){
   try{
